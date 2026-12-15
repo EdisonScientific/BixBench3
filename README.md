@@ -52,6 +52,10 @@ gcloud config set project YOUR_PROJECT
 
 The project must have billing and the Compute Engine API, and quota for an `n2-standard-32` VM in `us-central1-a` (or change the code to use your desired region). 
 
+Check the project's [Persistent disk SSD (GB) quota](https://docs.cloud.google.com/compute/resource-usage#disk_quota) in `us-central1` (`SSD_TOTAL_GB`). Both the 500 GB boot disk and the reusable input disk (at least 10 GB) use `pd-balanced`. Quota counts provisioned capacity, so even the smallest pair exceeds a 500 GB limit.
+
+If the input disk already exists, its capacity is included in current usage. Check that at least 500 GB remains available for each new boot disk. Switching zones within the same region won't change the quota.
+
 ## 3. Export API keys
 
 Export the provider key for the model you want to test. The benchmark network adjudicator and process judge use GPT-5.5, so every run also requires `OPENAI_API_KEY`.
